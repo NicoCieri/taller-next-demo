@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,9 +19,58 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="es">
+      <head>
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <header className="">
+          <nav className="navbar navbar-expand-lg bg-warning fixed-top">
+            <div className="container">
+              <Link href="/" className="navbar-brand fw-bold text-black">
+                Los Simpsons
+              </Link>
+              <button
+                className="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+              >
+                <span className="navbar-toggler-icon" />
+              </button>
+              <div className="collapse navbar-collapse" id="navbarNav">
+                <ul className="navbar-nav ms-auto">
+                  <li className="nav-item">
+                    <Link href="/" className="nav-link">
+                      Inicio
+                    </Link>
+                  </li>
+                  <li className="nav-item">
+                    <Link href="/personajes" className="nav-link">
+                      Personajes
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </header>
+        <main className="min-vh-100 bg-light pt-5">{children}</main>
+        <footer className="bg-dark text-white">
+          <div className="container py-5">
+            <div className="text-center">
+              <h5 className="text-warning fw-bold">UNAHUR TIC 2025</h5>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
